@@ -1,0 +1,478 @@
+ALLSIM TRIAL-LICENSE END-USER LICENSE AGREEMENT (EULA)
+
+Version 1.0 — Trial Program Edition
+Effective: as of the License Period defined in each per-user license file
+
+
+PREAMBLE
+
+This is the trial-license End-User License Agreement ("EULA") for AllSim, a
+Formula Student vehicle-dynamics simulation program authored and owned by
+Emil Dahlen ("Licensor"). It governs the use of AllSim by a trial user under a
+time-limited per-user license.
+
+This EULA is plain-language drafted with formal defined terms. It is bilateral
+with a signed paper agreement that the Authorized Team's captain and faculty
+advisor have signed prior to license issuance (the "Signed Agreement",
+referenced in §1). The Signed Agreement and this EULA together govern the
+trial relationship.
+
+If you have received an AllSim license file ("license.toml") from the
+Licensor and you are about to install or use AllSim, please read this
+document. By installing or using AllSim, you (the "Trial User") agree to be
+bound by this EULA.
+
+If you do not agree, do not install or use AllSim. Contact the Licensor at
+the renewal-contact email on file in your license to terminate.
+
+
+-------------------------------------------------------------------------------
+§1. DEFINITIONS
+
+In this EULA, the following defined terms have the following meanings:
+
+"Licensed Software" means the AllSim program in object-code form, including the
+runtime binaries (allsim-gui.exe, allsim-react.exe, allsim-runner.exe), the
+bundled CPython 3.12 runtime and its bundled libraries (numpy, scipy, Optuna),
+the sanitized example fixtures, the cookbook notebooks, and any related
+documentation provided with the installer, but excluding any source code or
+internal development artifact not bundled into the installer.
+
+"License Period" means the period beginning on the issued_date and ending on
+the expires_date set in the Trial User's individual license.toml file, plus
+the 30-day write-grace period defined in §4 below. After the License Period
+ends, the Trial User retains only the read-only access defined in §3 and §4.
+
+"Trial User" means the individual natural person named in the licensee_name
+field of a license.toml file issued by the Licensor. A Trial User must be a
+member of an Authorized Team.
+
+"Authorized Team" means the Formula Student team identified in the licensee_team
+field of a license.toml file and confirmed in the Signed Agreement. An
+Authorized Team may have multiple Trial Users, each with their own
+individual license.toml.
+
+"Signed Agreement" means the bilateral signed paper agreement, executed
+between the Authorized Team's captain (or equivalent representative) and
+faculty advisor on the one hand, and the Licensor on the other hand, prior to
+license issuance. The Signed Agreement identifies the Authorized Team, the
+Trial Period, the list of Authorized Users, and references this EULA by
+version and date.
+
+"Permitted Use" means using the Licensed Software for Formula Student vehicle
+design, simulation, optimization, and learning, by an individual Trial User
+acting on behalf of the Authorized Team, during the License Period.
+Permitted Use specifically excludes any of the activities listed in §3
+(Restrictions).
+
+
+-------------------------------------------------------------------------------
+§2. GRANT OF LICENSE
+
+Subject to the Trial User's continued compliance with this EULA and the
+Signed Agreement, the Licensor grants the Trial User a:
+
+- Non-exclusive
+- Non-transferable
+- Non-sublicensable
+- Revocable
+
+license to install and use the Licensed Software on the Trial User's
+personal or Authorized-Team-issued computing devices, for the Permitted Use,
+during the License Period only.
+
+The Licensed Software is licensed, not sold. The Licensor retains all
+ownership, title, and intellectual-property rights in and to the Licensed
+Software, including all updates, modifications, derivative works, bundled
+data assets, embedded documentation, and bundled third-party libraries (each
+of which is licensed by its respective owner; see §7).
+
+No license is granted by implication, estoppel, or otherwise. Any right not
+expressly granted in this EULA is reserved by the Licensor.
+
+
+-------------------------------------------------------------------------------
+§3. RESTRICTIONS
+
+The Trial User shall NOT, directly or indirectly:
+
+(a) Redistribute, copy, share, lend, sell, lease, rent, sublicense, or
+    otherwise transfer the Licensed Software, the license.toml file, or any
+    portion thereof, to any person or entity, including but not limited to
+    other members of the same Authorized Team (each member must have their
+    own individual license.toml from the Licensor).
+
+(b) Reverse engineer, decompile, disassemble, or otherwise attempt to derive
+    the source code of the Licensed Software, except to the limited extent
+    expressly permitted by mandatory non-waivable law in the Trial User's
+    jurisdiction (in which case the Trial User shall notify the Licensor in
+    writing before doing so).
+
+(c) Extract, copy, or otherwise obtain for use outside the Licensed Software
+    any embedded data assets, including but not limited to tire-model
+    coefficients, vehicle-template parameters, example-fixture geometry, or
+    any pre-computed simulation results that are bundled into the installer.
+
+(d) Remove, alter, or obscure any copyright, trademark, or other proprietary
+    notices in the Licensed Software, including but not limited to the
+    "Licensed to: <name>" title-bar identity display.
+
+(e) Use the Licensed Software for commercial purposes during the License
+    Period. The trial program is for non-commercial Formula Student team
+    use only.
+
+(f) Use the Licensed Software after the License Period ends, except for the
+    read-only mode access defined in §4 (browsing existing results, plots,
+    and workflows that were created during the License Period; no new
+    simulations, no new saves, no inspector edits).
+
+(g) Transfer the license.toml file or the Licensed Software to any individual
+    or entity outside the Authorized Team.
+
+(h) Attempt to bypass, circumvent, defeat, disable, or interfere with the
+    Licensed Software's license enforcement, including but not limited to:
+    rolling back the system clock; patching the binary to skip license
+    checks; intercepting or modifying network traffic to the trusted-time
+    service used by the Licensed Software; forging or altering license.toml
+    signatures; extracting or forging the Licensor's signing keys.
+
+(i) Use the Licensed Software in any manner that violates applicable law or
+    that infringes the rights of any third party.
+
+Violation of any restriction in this §3 is a material breach of this EULA
+and triggers §10 (Termination).
+
+
+-------------------------------------------------------------------------------
+§4. LICENSE FILE & ENFORCEMENT
+
+The Licensed Software validates the Trial User's license at startup using
+the license.toml file installed at the user-data directory (on Windows,
+%APPDATA%\AllSim\license.toml). The license is signed by the Licensor using
+an Ed25519 cryptographic signature; the Licensed Software refuses to operate
+if the signature does not verify against the public keys embedded in the
+shipped binary.
+
+Each license.toml is issued for one Trial User, identified by name and
+email. The Trial User shall not share their license.toml with any other
+individual, including other members of the same Authorized Team. Each
+Authorized Team member who needs to use the Licensed Software must obtain
+their own individual license.toml from the Licensor through the per-team
+intake workflow.
+
+The Licensed Software displays "Licensed to: <licensee_name>" in the window
+title bar at all times during operation. This is by design and shall not be
+removed or obscured by the Trial User.
+
+The Licensed Software validates the current time using a multi-layer
+trusted-time mechanism that combines opportunistic HTTPS reads from a
+trusted-time source, a monotonic-clock anchor cached locally, and the
+system wall-clock as fallback. This trusted-time mechanism is used solely
+for license-expiration enforcement and software-update checking. The
+Licensed Software does NOT collect, transmit, or store any usage telemetry,
+behavior data, crash reports, or analytics; the only outbound network
+traffic is the update check used for both purposes above.
+
+When the License Period's expires_date has been reached:
+
+- For 30 calendar days following the expires_date ("Write-Grace Period"),
+  the Licensed Software continues to operate with a persistent banner
+  indicating the elapsed grace period and the renewal contact. All
+  affordances remain available.
+
+- After the Write-Grace Period ends, the Licensed Software enters
+  "Read-Only Mode": new simulations cannot be run, new files cannot be
+  saved, inspector edit affordances are disabled. The Trial User retains
+  browsing access to their existing results, plots, and saved workflows
+  for archival purposes, indefinitely. New work requires license renewal.
+
+When no license.toml is present, the Licensed Software displays a blocking
+first-launch activation modal that the Trial User must satisfy by providing
+a valid license.toml file. The Licensed Software cannot be used without
+this activation step.
+
+
+-------------------------------------------------------------------------------
+§5. BUG REPORTS & FEEDBACK
+
+The Trial User is encouraged (but not contractually required) to report
+bugs, suggest features, and provide feedback to the Licensor via the public
+issue tracker at the URL provided in the Licensed Software's About panel
+or via the renewal-contact email.
+
+To the extent that the Trial User provides any feedback, suggestions,
+ideas, modifications, or other communications to the Licensor relating to
+the Licensed Software (collectively, "Feedback"), the Trial User hereby
+assigns to the Licensor all right, title, and interest in and to such
+Feedback, including all intellectual-property rights, on a worldwide,
+perpetual, royalty-free, irrevocable basis. The Licensor may use Feedback
+without restriction, attribution, or compensation, including in any future
+version of the Licensed Software (whether trial or commercial).
+
+This assignment is non-negotiable; the Trial User shall not include in any
+Feedback any content that the Trial User is not entitled to assign. Bug
+reports that include only descriptions of the bug and the Trial User's
+local symptoms are Feedback under this section.
+
+Submission of Feedback is a social expectation of the trial program, not a
+contractual obligation. A Trial User who submits no Feedback is in full
+compliance with this EULA.
+
+
+-------------------------------------------------------------------------------
+§6. INTELLECTUAL PROPERTY RESERVATION
+
+The Licensor reserves all intellectual-property rights in and to the
+Licensed Software, including but not limited to:
+
+- All source code (which is NOT bundled into the installer; the Licensor
+  retains the source in a private repository).
+- All binary forms of the Licensed Software.
+- All bundled data assets and example fixtures (which have been
+  clean-room-prepared for trial distribution; the Licensor retains separate
+  proprietary data assets that are NOT bundled).
+- All architecture, algorithm, mathematical-derivation, and documentation
+  materials.
+- All trademarks, logos, brand elements (including the italic
+  Instrument-Serif "allsim" wordmark and associated brand-token visual
+  identity), and product naming.
+
+Third-party open-source components bundled with the Licensed Software are
+licensed by their respective owners under their respective licenses; see §7.
+
+
+-------------------------------------------------------------------------------
+§7. THIRD-PARTY COMPONENTS
+
+The Licensed Software bundles certain third-party open-source components,
+each of which is licensed by its respective owner under its respective
+license. The complete list of bundled third-party components and their
+attributions is provided in NOTICES.txt, included in the installer payload
+alongside this EULA.
+
+The Trial User shall comply with the terms of each third-party license
+applicable to the bundled components. To the extent of any conflict between
+the terms of a third-party license and this EULA with respect to the
+relevant third-party component, the third-party license governs the third-
+party component only.
+
+Notable bundled third-party components include (non-exhaustive):
+
+- CPython 3.12 (Python Software Foundation License)
+- NumPy (BSD-3-Clause)
+- SciPy (BSD-3-Clause)
+- Optuna (MIT)
+- Tauri (MIT or Apache-2.0)
+- React (MIT)
+- egui (MIT or Apache-2.0)
+
+See NOTICES.txt for the complete and authoritative list.
+
+
+-------------------------------------------------------------------------------
+§8. NO WARRANTY
+
+THE LICENSED SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+NON-INFRINGEMENT, ACCURACY, COMPLETENESS, OR CORRESPONDENCE OF SIMULATION
+OUTPUT TO THE BEHAVIOR OF ANY PHYSICAL VEHICLE.
+
+WITHOUT LIMITING THE FOREGOING, THE LICENSOR SPECIFICALLY AND EMPHATICALLY
+DISCLAIMS:
+
+(a) ANY WARRANTY OF FITNESS FOR USE IN RACE ENGINEERING OR ANY OTHER
+    SAFETY-CRITICAL APPLICATION. The Licensed Software produces simulation
+    output that has not been validated against real-vehicle telemetry, and
+    the Licensor makes no representation that any simulation output
+    corresponds to the behavior of any physical vehicle. The Trial User
+    accepts that simulation output is decision-support material that must
+    be independently verified against the Trial User's own physical-vehicle
+    measurements before being relied upon for engineering decisions that
+    affect vehicle safety, structural integrity, or competition outcomes.
+    The Licensee bears sole and exclusive responsibility for all
+    engineering decisions made on the basis of the Licensed Software's
+    output, including but not limited to suspension geometry, member
+    sizing, brake bias, tire selection, aero balance, and damper tuning.
+
+(b) ANY WARRANTY OF ACCURACY of solver output, KPI computations, optimization
+    convergence, or load-handoff exports. The Trial User shall independently
+    verify all outputs before using them as inputs to downstream tools
+    (FEA, fatigue analysis, CAD geometry, manufacturing).
+
+(c) ANY WARRANTY OF UNINTERRUPTED OR ERROR-FREE OPERATION, of compatibility
+    with the Trial User's hardware or operating-system configuration, or of
+    continued availability of the third-party services used for trusted-time
+    validation and update checking.
+
+The Trial User assumes full risk and responsibility for any use of the
+Licensed Software and any decisions made on the basis of its output.
+
+
+-------------------------------------------------------------------------------
+§9. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR'S
+AGGREGATE LIABILITY TO THE TRIAL USER AND TO THE AUTHORIZED TEAM ARISING
+OUT OF OR RELATED TO THIS EULA, THE LICENSED SOFTWARE, OR ITS USE OR
+INABILITY TO USE SHALL NOT EXCEED THE TOTAL AMOUNT OF FEES PAID BY THE
+AUTHORIZED TEAM TO THE LICENSOR FOR THE LICENSED SOFTWARE IN THE TWELVE
+(12) MONTHS PRECEDING THE EVENT GIVING RISE TO LIABILITY.
+
+FOR TRIAL USERS WHO HAVE PAID NO FEES (THE DEFAULT FOR THIS TRIAL PROGRAM),
+THIS LIMITATION MEANS THE LICENSOR'S AGGREGATE LIABILITY IS ZERO.
+
+IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, INCLUDING BUT NOT
+LIMITED TO DAMAGES FOR LOST PROFITS, LOST DATA, BUSINESS INTERRUPTION,
+RACE OUTCOMES, COMPETITION RESULTS, COMPONENT FAILURE, OR PHYSICAL DAMAGE
+TO VEHICLES OR PERSONS, EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES.
+
+THESE LIMITATIONS APPLY WHETHER THE CLAIM IS BASED IN CONTRACT, TORT
+(INCLUDING NEGLIGENCE), STATUTE, OR ANY OTHER LEGAL THEORY, AND
+NOTWITHSTANDING THE FAILURE OF ESSENTIAL PURPOSE OF ANY LIMITED REMEDY.
+
+Some jurisdictions do not allow the limitation or exclusion of liability
+for incidental or consequential damages; in such jurisdictions, the
+Licensor's liability is limited to the maximum extent permitted by law.
+
+
+-------------------------------------------------------------------------------
+§10. TERMINATION
+
+This EULA terminates automatically and without notice:
+
+(a) On the expires_date in the Trial User's license.toml, subject to the
+    Write-Grace Period and Read-Only Mode behavior defined in §4. The
+    Trial User may use Read-Only Mode indefinitely for archival access.
+
+(b) On the Trial User's material breach of any provision of this EULA or
+    the Signed Agreement, subject to the cure period below.
+
+Material breaches that are curable include: failure to use the Licensed
+Software within Permitted Use (§3), failure to maintain the integrity of
+the license-enforcement mechanisms (§3(h)), failure to honor third-party
+license obligations (§7). For curable material breaches, the Licensor
+shall notify the Trial User and the Authorized Team in writing (email
+acceptable) of the breach; the Trial User has THIRTY (30) DAYS to cure the
+breach. If the breach is not cured within 30 days, this EULA terminates
+automatically.
+
+Material breaches that are not curable include: redistribution of the
+Licensed Software (§3(a)), reverse engineering for the purpose of source
+recovery (§3(b)), commercial use during the License Period (§3(e)),
+bypassing license enforcement (§3(h)). For non-curable material breaches,
+this EULA terminates immediately upon the Licensor's notice.
+
+Upon termination of this EULA for any reason:
+
+(a) The Trial User shall immediately delete all copies of the Licensed
+    Software from all devices in their possession or control, including
+    the license.toml file, the installed runtime binaries, the bundled
+    Python runtime, the example fixtures, and any other bundled assets.
+
+(b) The Trial User shall destroy any printed materials, screen captures,
+    or derivative analyses that contain unmodified copies of bundled data
+    assets (see §3(c)).
+
+(c) Sections 5 (Bug Reports & Feedback — IP assignment survives), 6
+    (Intellectual Property Reservation), 8 (No Warranty), 9 (Limitation of
+    Liability), 11 (Governing Law), and 12 (Severability + entire agreement
+    + no waiver + notices) survive termination.
+
+
+-------------------------------------------------------------------------------
+§11. GOVERNING LAW
+
+This EULA is governed by and construed in accordance with the laws of
+Sweden, without regard to its conflict-of-laws principles. The United
+Nations Convention on Contracts for the International Sale of Goods does
+not apply.
+
+Any dispute arising out of or in connection with this EULA, including any
+question regarding its existence, validity, breach, or termination, shall
+be subject to the exclusive jurisdiction of the District Court of
+Linköping (Linköpings tingsrätt), Sweden, as venue of first instance,
+subject to the appeal jurisdiction of the Court of Appeal for Göta
+(Göta hovrätt) and ultimately the Supreme Court of Sweden (Högsta
+domstolen).
+
+The Trial User and the Authorized Team irrevocably submit to the personal
+jurisdiction of the foregoing courts for the purpose of any such dispute.
+
+
+-------------------------------------------------------------------------------
+§12. SEVERABILITY, ENTIRE AGREEMENT, NO WAIVER, NOTICES
+
+(a) Severability. If any provision of this EULA is held to be invalid,
+    illegal, or unenforceable by a court of competent jurisdiction, that
+    provision shall be enforced to the maximum extent permissible, and
+    the remaining provisions of this EULA shall remain in full force and
+    effect.
+
+(b) Entire agreement. This EULA, together with the Signed Agreement and
+    NOTICES.txt, constitutes the entire agreement between the Trial User
+    (and the Authorized Team) and the Licensor with respect to the
+    Licensed Software, and supersedes all prior or contemporaneous
+    communications, proposals, and representations, whether oral or
+    written. No representation, warranty, or covenant not expressly set
+    forth in this EULA, the Signed Agreement, or NOTICES.txt is binding
+    on the Licensor.
+
+(c) No waiver. The Licensor's failure to enforce any provision of this
+    EULA shall not constitute a waiver of that provision or of any other
+    provision. A waiver, to be effective, must be in writing and signed
+    by the Licensor.
+
+(d) Notices. Any notice required or permitted to be given under this EULA
+    shall be in writing (email acceptable) and shall be effective when
+    delivered to the renewal-contact email address on file with the
+    Licensor (for notices to the Trial User and Authorized Team) or to
+    the Licensor's contact email as published in the About panel of the
+    Licensed Software (for notices to the Licensor).
+
+
+-------------------------------------------------------------------------------
+ACKNOWLEDGMENT OF RACE-ENGINEERING DISCLAIMER
+
+(One-time first-launch in-app acknowledgment, in addition to the §8
+warranty disclaimer above.)
+
+The Licensed Software is a vehicle-dynamics simulator whose output has not
+been validated against real-vehicle telemetry. Its outputs are
+decision-support material, not engineering-grade truth. The Trial User
+shall independently verify all outputs that affect physical-vehicle
+decisions, including but not limited to: suspension geometry, member
+sizing, brake bias, tire selection, aero balance, damper tuning.
+
+The Trial User accepts this disclaimer by checking the acknowledgment box
+in the Licensed Software's first-launch race-engineering acknowledgment
+splash. The acknowledgment is required once per installation, not per
+launch.
+
+
+-------------------------------------------------------------------------------
+SIGNATORIES
+
+This EULA does not require a per-Trial-User signature; the Trial User's
+agreement is evidenced by:
+
+(a) The Signed Agreement (signed by the Authorized Team's captain and
+    faculty advisor, and counter-signed by the Licensor), which references
+    this EULA by version and date.
+
+(b) The Trial User's installation and use of the Licensed Software, which
+    constitutes acceptance of this EULA per the preamble above.
+
+(c) The Trial User's one-time acknowledgment of the race-engineering
+    disclaimer in the Licensed Software's first-launch acknowledgment
+    splash.
+
+
+-------------------------------------------------------------------------------
+END OF EULA — VERSION 1.0
+
+Contact (for license inquiries, renewal, breach notices, dispute notices):
+the renewal-contact email address provided in the Trial User's individual
+license.toml and the About panel of the Licensed Software.

@@ -1,0 +1,16 @@
+# Issued license files never belong in this public distribution repo
+*.toml
+*.priv.age
+*.pub.toml
+
+# Source code never belongs here — this repo is installer-distribution
+# only; AllSim source lives in a separate private repository.
+# Installer .exe files ship as GitHub Release assets, not as repo
+# contents.
+*.rs
+*.exe
+target/
+
+# Local scratch
+.DS_Store
+Thumbs.db
